@@ -306,7 +306,7 @@ Let op: tot er een `main`-branch bestaat, gebruiken template en script de tag
   50 cent/1/2 euro. Twee soorten: *tel het geld* (typ het bedrag, komma
   toegestaan) en *betaal het bedrag* (kies of sleep geld uit de beschikbare
   voorraad naar het betaalvak; elk geldig bedrag telt). Bedragen intern in centen.
-- **Hulp-knop** — in elk oefenscherm staat linksonder een "❓ Hulp"-knop met uitleg
+- **Hulp-knop** — in elk oefenscherm staat een "❓ Hulp"-knop (linksonder; op tablets in de bovenbalk) met uitleg
   in stappen, visuele voorbeelden en tips per oefening. Inhoud staat in
   `js/utils/hulpInhoud.js` (een nieuwe oefening krijgt hulp door daar een
   entry met het oefening-id toe te voegen); de knop zelf in `js/utils/hulp.js`.
@@ -350,3 +350,8 @@ Let op: tot er een `main`-branch bestaat, gebruiken template en script de tag
   `js/storage.js`). In Instellingen → Beheer kan per profiel een andere startgroep
   gekozen worden (veld "Start in", opgeslagen als instelling `startgroep`). Kiest het
   kind zelf een andere tab, dan blijft die gekozen zolang de sessie loopt.
+- **Tabletweergave (staand en liggend)** — `css/tablet.css` (700–1400 px breed). Liggend
+  staat de vraag links en het toetsenbord of de antwoordknoppen rechts; staand staat alles
+  onder elkaar met lagere voortgangsanimaties. Hulp, telraam en muziek zitten op het
+  oefenscherm in de bovenbalk, zodat ze niets bedekken. Telefoons en brede schermen
+  houden de oude indeling.

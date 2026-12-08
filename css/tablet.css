@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Rekenportal — tablets (staand en liggend)
+   Wordt na stijl.css geladen. Alleen layout; kleuren en gedrag blijven gelijk.
+   Staand:  ± 700–1100 px breed. Liggend: ± 900–1400 px breed.
+   ========================================================================== */
+
+/* Aanraakschermen: geen "blijvende" hover-beweging na een tik. */
+@media (hover: none) {
+  .knop:hover, .tegel:hover, .telraam-toggle:hover { transform: none; }
+}
+
+/* ---- Algemeen: beide standen ------------------------------------------- */
+@media (min-width: 700px) and (max-width: 1400px) {
+  /* Ruimte voor de muntenteller rechtsboven. */
+  body:has(.coin-counter:not([hidden])) .pagina:not(.opgave-pagina) .kop-balk {
+    padding-right: 124px;
+  }
+
+  /* Ruimte onderaan, zodat de muziekbalk nooit de laatste knop bedekt. */
+  .pagina:not(.opgave-pagina) { padding-bottom: 104px; }
+
+  /* Oefenscherm: Hulp, telraam en muziek in de bovenbalk i.p.v. over de som. */
+  .pagina.opgave-pagina { padding: 12px 16px 24px; }
+
+  .opgave-pagina .opgave-pagina__terug {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    margin-bottom: 10px;
+  }
+
+  .opgave-pagina .opgave-pagina__terug .hulp-knop {
+    position: static;
+    min-height: 44px;
+    box-shadow: var(--schaduw-zacht);
+  }
+
+  body:has(.opgave-pagina) .muziek-bar {
+    top: max(16px, env(safe-area-inset-top));
+    bottom: auto;
+    right: 138px;
+    height: 48px;
+    padding: 4px 12px;
+  }
+
+  body:has(.opgave-pagina) .muziek-bar__track,
+  body:has(.opgave-pagina) .muziek-bar__slider { display: none; }
+
+  body:has(.opgave-pagina) .telraam-toggle {
+    top: max(14px, env(safe-area-inset-top));
+    bottom: auto;
+    right: 250px;
+  }
+
+  body:has(.opgave-pagina) .telraam-widget { top: 80px; bottom: auto; right: 16px; }
+
+  /* Compactere oefenschermen. */
+  .opgave-pagina .opgave-pagina__inhoud { padding: 16px 20px; }
+  .opgave-pagina__inhoud .oefen-koppen { margin-bottom: 2px; }
+  .opgave-pagina__inhoud .voortgang-cirkels { margin-top: 2px; margin-bottom: 2px; }
+  .opgave-pagina__inhoud .opgave-vraag { margin: 8px 0; }
+  .opgave-pagina__inhoud .feedback-vlak { min-height: 44px; margin-top: 4px; margin-bottom: 4px; padding-top: 6px; padding-bottom: 6px; }
+  .opgave-pagina__inhoud .antwoord-scherm { margin-bottom: 10px; }
+  .opgave-pagina__inhoud .cijfer-pad { gap: 10px; margin-bottom: 4px; }
+
+  /* Voortgangsanimaties lager. */
+  .opgave-pagina__inhoud .space-missie-container,
+  .opgave-pagina__inhoud .math-tunnel-container { margin: 6px 0; }
+  .opgave-pagina__inhoud .space-missie-world,
+  .opgave-pagina__inhoud .math-tunnel-world { height: 120px; }
+  .opgave-pagina__inhoud .space-missie-progress,
+  .opgave-pagina__inhoud .math-tunnel-progress { padding: 4px 12px 6px; }
+  .opgave-pagina__inhoud .math-city { max-width: 460px !important; margin-left: auto; margin-right: auto; }
+
+  /* Klok lezen: de klok past altijd in beeld. */
+  .opgave-pagina .kl .kl-analoog { max-width: min(660px, 100%, 62vh); }
+}
+
+/* ---- Liggend: vraag links, antwoorden rechts ---------------------------- */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1400px) {
+  .opgave-pagina__inhoud:has(> .voortgang-cirkels):has(> div > .cijfer-pad, > div > .meerkeuze-grid, > div > .keuze-rij) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    /* De laatste flexibele rij vangt de extra hoogte van de rechterkolom op. */
+    grid-template-rows: repeat(10, auto) 1fr;
+    column-gap: 24px;
+    align-content: start;
+  }
+
+  .opgave-pagina__inhoud:has(> .voortgang-cirkels):has(> div > .cijfer-pad, > div > .meerkeuze-grid, > div > .keuze-rij) > * {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .opgave-pagina__inhoud:has(> .voortgang-cirkels) > div:has(> .cijfer-pad, > .meerkeuze-grid, > .keuze-rij) {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    width: 100%;
+  }
+
+  .opgave-pagina__inhoud .cijfer-pad,
+  .opgave-pagina__inhoud .antwoord-scherm { max-width: 320px; }
+  .opgave-pagina__inhoud .cijfer-toets { min-height: 64px; }
+
+  .opgave-pagina__inhoud .space-missie-world,
+  .opgave-pagina__inhoud .math-tunnel-world { height: clamp(90px, 14vh, 130px); }
+  .opgave-pagina__inhoud .math-city { max-width: 340px !important; }
+
+  /* Plaatjes bij de vraag schalen mee met de schermhoogte. */
+  .opgave-pagina__inhoud .getallenlijn-houder svg { max-height: 22vh; }
+  .opgave-pagina__inhoud .klok-houder svg { max-height: 32vh; }
+  .opgave-pagina__inhoud .opgave-vraag > svg { max-height: 28vh; }
+  .opgave-pagina__inhoud .schaal-plaat svg { max-height: 36vh; }
+
+  /* Geld en grafieken: geen toetsenbord rechts, wel lagere animatie. */
+  .opgave-pagina__inhoud:has(.geld-token) .math-city,
+  .opgave-pagina__inhoud:has(.gr-figuur) .math-city { max-width: 230px !important; }
+
+  /* Grafieken: figuur links, vraag en antwoord rechts. */
+  .opgave-pagina__inhoud div:has(> .gr-figuur):has(> .gr-figuur ~ *) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: repeat(9, auto) 1fr;
+    column-gap: 20px;
+    align-content: start;
+  }
+  .opgave-pagina__inhoud div:has(> .gr-figuur):has(> .gr-figuur ~ *) > * { grid-column: 1 / -1; }
+  .opgave-pagina__inhoud div:has(> .gr-figuur):has(> .gr-figuur ~ *) > .gr-figuur {
+    grid-column: 1;
+    grid-row: 4 / -1;
+    align-self: start;
+  }
+  .opgave-pagina__inhoud div:has(> .gr-figuur):has(> .gr-figuur ~ *) > .gr-figuur ~ * { grid-column: 2; }
+
+  /* Klok lezen: klok naast de uitleg. */
+  .opgave-pagina .kl .kl-rij { grid-template-columns: minmax(0, 66vh) minmax(0, 1fr); }
+  .opgave-pagina .kl .kl-analoog { max-width: 100%; }
+
+  /* Instelschermen: startknop in beeld. */
+  .opgave-pagina__inhoud > .kaart { padding-top: 18px; padding-bottom: 18px; }
+  .opgave-pagina__inhoud > .kaart .instel-groep { margin-bottom: 10px; }
+  .opgave-pagina__inhoud > .kaart h2 { margin-bottom: 6px; }
+
+  /* Menu: compactere kop, zodat de oefeningen direct zichtbaar zijn. */
+  .pagina:not(.opgave-pagina) .tegel { padding: 20px; }
+  .pagina:not(.opgave-pagina) .tegel-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* ---- Staand: grotere toetsen, twee of drie tegels naast elkaar ----------- */
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 1100px) {
+  .opgave-pagina__inhoud .cijfer-toets { min-height: 64px; }
+  .opgave-pagina__inhoud .schaal-plaat svg { max-height: 28vh; }
+  .opgave-pagina__inhoud .opgave-vraag > svg { max-height: 22vh; }
+  .opgave-pagina__inhoud .getallenlijn-houder svg { max-height: 18vh; }
+  .opgave-pagina__inhoud .klok-houder svg { max-height: 24vh; }
+  .opgave-pagina__inhoud .math-city { max-width: 340px !important; }
+}
+
+/* ---- Oefeningen met een groot plaatje: animatie klein houden ------------- */
+/* Staat onderaan, zodat deze regels de algemene maten hierboven overschrijven. */
+@media (min-width: 700px) and (max-width: 1400px) and (max-height: 1100px) {
+  .opgave-pagina__inhoud:has(.klok-houder, .getallenlijn-houder, .geld-token, .gr-figuur, .schaal-plaat, .opgave-vraag > svg) .math-city { max-width: 220px !important; }
+  .opgave-pagina__inhoud:has(.klok-houder, .getallenlijn-houder, .geld-token, .gr-figuur, .schaal-plaat, .opgave-vraag > svg) .space-missie-world,
+  .opgave-pagina__inhoud:has(.klok-houder, .getallenlijn-houder, .geld-token, .gr-figuur, .schaal-plaat, .opgave-vraag > svg) .math-tunnel-world { height: 72px; }
+
+  .opgave-pagina__inhoud:has(.geld-token) .opgave-vraag { margin: 2px 0; }
+  .opgave-pagina__inhoud:has(.geld-token) .opgave-vraag p { margin-bottom: 2px; }
+  .opgave-pagina__inhoud:has(.geld-token) .acties-rij { margin-top: 4px; }
+}
+
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 1100px) and (max-height: 1100px) {
+  .opgave-pagina__inhoud .space-missie-world,
+  .opgave-pagina__inhoud .math-tunnel-world { height: 96px; }
+  .opgave-pagina__inhoud .math-city { max-width: 300px !important; }
+  .opgave-pagina__inhoud .cijfer-toets { min-height: 60px; }
+}
+
+/* Laatste puntjes: de hoogste schermen (geld, grafieken, schaal). */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1400px) and (max-height: 850px) {
+  .opgave-pagina__inhoud:has(.geld-token) .math-city { max-width: 140px !important; }
+  .opgave-pagina__inhoud:has(.geld-token) .space-missie-world,
+  .opgave-pagina__inhoud:has(.geld-token) .math-tunnel-world { height: 40px; }
+  .opgave-pagina__inhoud:has(.geld-token) .voortgang-cirkels { display: none; }
+}
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 1100px) and (max-height: 1100px) {
+  .opgave-pagina__inhoud:has(.gr-figuur) .math-city { max-width: 150px !important; }
+  .opgave-pagina__inhoud .gr-figuur svg { max-height: 30vh; }
+  .opgave-pagina__inhoud .schaal-plaat svg { max-height: 23vh; }
+  .opgave-pagina__inhoud .schaal-info { margin: 4px 0; font-size: 0.92rem; }
+  .opgave-pagina__inhoud .schaal-vraag { margin: 4px 0; }
+}
+
+/* Liggend: telraam links, zodat het niet over het toetsenbord rechts valt. */
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1400px) {
+  body:has(.opgave-pagina) .telraam-widget { left: 16px; right: auto; }
+}
+
+/* Staand: kleiner speelveld bij Code-blokken, zodat het werkvlak in beeld is. */
+@media (orientation: portrait) and (min-width: 700px) and (max-width: 1100px) {
+  .opgave-pagina__inhoud .cb-bovenrij .cb-links { width: 100%; max-width: 440px; margin: 0 auto; }
+}
