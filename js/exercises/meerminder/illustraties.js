@@ -48,3 +48,31 @@ export function bouwStaafIllustratie(waarde, schaalMax, kleur) {
     </svg>
   `;
 }
+
+/** Horizontale balk (liniaal-stijl) voor "langer / korter". */
+export function bouwLengteIllustratie(waarde, schaalMax, kleur) {
+  const maxBreedte = 104;
+  const breedte = Math.max(8, Math.round((waarde / schaalMax) * maxBreedte));
+  return `
+    <svg viewBox="0 0 120 44" width="100%" height="70" aria-hidden="true">
+      <rect x="8" y="14" width="${breedte}" height="16" rx="4" fill="${kleur}" opacity="0.85" />
+      <line x1="8" y1="8" x2="8" y2="36" stroke="#5b6472" stroke-width="2" stroke-linecap="round" />
+      <line x1="${8 + breedte}" y1="8" x2="${8 + breedte}" y2="36" stroke="#5b6472" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  `;
+}
+
+/** Gewicht: een blokje dat groter wordt naarmate het zwaarder is, met een zwaarte-kenmerk. */
+export function bouwGewichtIllustratie(waarde, schaalMax, kleur) {
+  const verhouding = Math.max(0.25, Math.min(1, waarde / schaalMax));
+  const zijde = Math.round(28 + verhouding * 52);
+  const x = 30 - zijde / 2;
+  const y = 92 - zijde;
+  return `
+    <svg viewBox="0 0 60 104" width="100%" height="125" aria-hidden="true">
+      <polygon points="22,96 38,96 30,84" fill="#c9d3e0" />
+      <rect x="${x}" y="${y}" width="${zijde}" height="${zijde}" rx="6" fill="${kleur}" opacity="0.88" stroke="rgba(0,0,0,0.18)" stroke-width="1.5" />
+      <text x="30" y="${y + zijde / 2 + 4}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">kg</text>
+    </svg>
+  `;
+}

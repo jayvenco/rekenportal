@@ -1,20 +1,29 @@
 // exercises/meerminder/instelscherm.js
 // -----------------------------------------------------------------------------
-// Instelscherm van "Meer of minder?": welke categorieën (aantal, grootte,
-// hoogte) en hoeveel opgaven. Slaat de keuzes op via storage.js.
+// Instelscherm van "Meer of minder?": welke soorten vragen (aantal, grootte,
+// hoogte, lengte, gewicht, omgekeerde woorden, welk getal past) en hoeveel
+// opgaven. Slaat de keuzes op via storage.js.
 // -----------------------------------------------------------------------------
 
 import { getInstellingen, saveInstellingen } from "../../storage.js";
 
 const STANDAARD_INSTELLINGEN = {
-  categorieen: ["aantal", "grootte", "hoogte"],
+  categorieen: ["aantal", "grootte", "hoogte", "lengte", "gewicht", "woorden", "past"],
   aantalOpgaven: 10,
 };
+
+// Versie van de keuzelijst: bij een nieuwe versie worden de nieuwe soorten
+// vragen automatisch aangezet voor kinderen die al eerder hadden gekozen.
+const INSTELLING_VERSIE = 2;
 
 const CATEGORIE_OPTIES = [
   { id: "aantal", label: "Meer / minder" },
   { id: "grootte", label: "Groter / kleiner" },
   { id: "hoogte", label: "Hoger / lager" },
+  { id: "lengte", label: "Langer / korter" },
+  { id: "gewicht", label: "Zwaarder / lichter" },
+  { id: "woorden", label: "Het omgekeerde" },
+  { id: "past", label: "Welk getal past?" },
 ];
 
 const AANTAL_OPTIES = [5, 10, 20];
@@ -29,7 +38,7 @@ export async function bouwInstelscherm(container, opStarten) {
   const instellingen = {
     ...STANDAARD_INSTELLINGEN,
     ...opgeslagen,
-    categorieen: opgeslagen.categorieen && opgeslagen.categorieen.length > 0
+    categorieen: opgeslagen.versie === INSTELLING_VERSIE && opgeslagen.categorieen && opgeslagen.categorieen.length > 0
       ? [...opgeslagen.categorieen]
       : [...STANDAARD_INSTELLINGEN.categorieen],
   };
@@ -44,7 +53,7 @@ export async function bouwInstelscherm(container, opStarten) {
   kaart.appendChild(titel);
 
   const uitleg = document.createElement("p");
-  uitleg.textContent = "Korte verhaaltjes: kies steeds wie of wat er meer, groter of hoger is.";
+  uitleg.textContent = "Korte verhaaltjes: kies steeds wie of wat er meer, groter, hoger, langer of zwaarder is. Of kies het woord dat past: korter ↔ langer, lichter ↔ zwaarder.";
   kaart.appendChild(uitleg);
 
   // --- Categorieën (minstens één moet aan blijven) ---
@@ -121,7 +130,7 @@ export async function bouwInstelscherm(container, opStarten) {
   startKnop.className = "knop knop--primair";
   startKnop.textContent = "Start de oefening";
   startKnop.addEventListener("click", async () => {
-    await saveInstellingen("meerminder", instellingen);
+    await saveInstellingen("meerminder", { ...instellingen, versie: INSTELLING_VERSIE });
     opStarten({ ...instellingen, categorieen: [...instellingen.categorieen] });
   });
   startRij.appendChild(startKnop);

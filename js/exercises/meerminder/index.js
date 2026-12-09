@@ -35,7 +35,7 @@ export async function mount(container) {
 export const meerMinderOefening = {
   id: "meerminder",
   titel: "Meer of minder?",
-  omschrijving: "Korte verhaaltjes: wie heeft er meer, wat is groter, wie vliegt hoger?",
+  omschrijving: "Vergelijken: meer of minder, langer of korter, zwaarder of lichter, groter of kleiner.",
   icoonSvg: icoonMeerMinder(),
   kleurthema: "#e8735a",
   mount,

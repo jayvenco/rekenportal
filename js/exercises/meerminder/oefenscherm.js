@@ -16,7 +16,7 @@ import { maakRaketAnimatie, toonEindAnimatie } from "../../utils/voortgangAnimat
 import { maakVoortgangCirkels } from "../../utils/voortgangCirkels.js";
 import { maakRewardTracker, toonBadgeUnlocks, toonRewardResultaat, verversCoinCounter } from "../../utils/rewards.js";
 import { toonPerfecteScoreAnimatie } from "../../utils/eindeAnimatie.js";
-import { bouwAantalIllustratie, bouwStaafIllustratie } from "./illustraties.js";
+import { bouwAantalIllustratie, bouwStaafIllustratie, bouwLengteIllustratie, bouwGewichtIllustratie } from "./illustraties.js";
 
 const EXERCISE_ID = "meerminder";
 
@@ -90,6 +90,8 @@ export function startOefensessie(container, instellingen, opKlaar) {
     if (opgave.categorie === "aantal") {
       return bouwAantalIllustratie(optie.waarde, optie.kleur);
     }
+    if (opgave.categorie === "lengte") return bouwLengteIllustratie(optie.waarde, opgave.schaalMax, optie.kleur);
+    if (opgave.categorie === "gewicht") return bouwGewichtIllustratie(optie.waarde, opgave.schaalMax, optie.kleur);
     return bouwStaafIllustratie(optie.waarde, opgave.schaalMax, optie.kleur);
   }
 
@@ -116,6 +118,15 @@ export function startOefensessie(container, instellingen, opKlaar) {
       const kaartKnop = document.createElement("button");
       kaartKnop.type = "button";
       kaartKnop.className = "vergelijk-kaart";
+      if (optie.alleenTekst) {
+        // Kaart met alleen een woord of getal (bij "het omgekeerde" en "welk getal past?").
+        kaartKnop.classList.add("vergelijk-kaart--tekst");
+        kaartKnop.setAttribute("aria-label", optie.naam);
+        kaartKnop.textContent = optie.naam;
+        kaartKnop.addEventListener("click", () => verwerkKeuze(index));
+        kaartenVlak.appendChild(kaartKnop);
+        return;
+      }
       kaartKnop.setAttribute("aria-label", `${optie.naam}: ${optie.waarde} ${optie.eenheid}`);
 
       const naamEl = document.createElement("div");

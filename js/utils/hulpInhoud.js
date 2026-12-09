@@ -278,11 +278,12 @@ const INHOUD = {
 
   meerminder: () => ({
     titel: "Meer of minder?",
-    intro: "Vergelijk twee getallen en kies wie of wat <b>meer, minder, groter, kleiner, hoger of lager</b> is.",
+    intro: "Vergelijk twee dingen en kies wie of wat <b>meer, minder, groter, kleiner, hoger, lager, langer, korter, zwaarder of lichter</b> is.",
     stappen: [
-      "Lees de vraag goed: zoek naar wat er gevraagd wordt (meer of minder, groter of kleiner, hoger of lager).",
+      "Lees de vraag goed: zoek naar het woord dat gevraagd wordt (meer, langer, zwaarder, ...).",
       "Zoek de twee getallen in het verhaaltje.",
       "Vergelijk de getallen en kies het juiste antwoord.",
+      "Bij <b>het omgekeerde</b> draai je de zin om: is A langer dan B, dan is B <b>korter</b> dan A.",
     ],
     voorbeelden: [
       {
@@ -290,10 +291,19 @@ const INHOUD = {
         tekst: "Anna heeft 12 appels. Bram heeft 9 appels. 12 is meer dan 9, dus <b>Anna</b> heeft er meer.",
         visual: balkjes([{ naam: "Anna", waarde: 12 }, { naam: "Bram", waarde: 9, kleur: ORANJE }], 14),
       },
+      {
+        kop: "Het omgekeerde",
+        tekst: "Het touw van Sam is <b>korter</b> dan het touw van Noor. Dan is het touw van Noor <b>langer</b> dan het touw van Sam.",
+      },
+      {
+        kop: "Welk getal past?",
+        tekst: "Het touw van Sam is 40 cm. Het touw van Noor is <b>langer</b>. Dan past <b>55 cm</b> (want 55 is meer dan 40), niet 30 cm.",
+      },
     ],
     tips: [
-      "Let op het woord in de vraag: 'meer' en 'minder' zijn tegenovergesteld!",
+      "Let op het woord in de vraag: 'meer' en 'minder' zijn tegenovergesteld, net als 'langer' en 'korter' en 'zwaarder' en 'lichter'.",
       "Teken twee streepjes of balkjes als je het niet ziet.",
+      "Langer, groter, hoger, zwaarder en meer horen bij een <b>groter getal</b>. Korter, kleiner, lager, lichter en minder horen bij een <b>kleiner getal</b>.",
     ],
   }),
 

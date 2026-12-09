@@ -201,3 +201,8 @@
 @media (orientation: portrait) and (min-width: 700px) and (max-width: 1100px) {
   .opgave-pagina__inhoud .cb-bovenrij .cb-links { width: 100%; max-width: 440px; margin: 0 auto; }
 }
+
+/* Meer of minder: de vraagtekst iets groter op tablets. */
+@media (min-width: 700px) and (max-width: 1400px) {
+  .opgave-pagina__inhoud:has(.vergelijk-kaarten) .opgave-vraag { font-size: 20px !important; }
+}

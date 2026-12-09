@@ -562,6 +562,16 @@ button {
   color: #5b6472;
 }
 
+/* Kaart met alleen een woord of getal ("het omgekeerde", "welk getal past?") */
+.vergelijk-kaart--tekst {
+  justify-content: center;
+  min-height: 96px;
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  color: #17324d;
+}
+
 .vergelijk-kaart--goed {
   border-color: #38b26a;
   background: #eafaf1;

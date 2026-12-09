@@ -306,6 +306,13 @@ Let op: tot er een `main`-branch bestaat, gebruiken template en script de tag
   50 cent/1/2 euro. Twee soorten: *tel het geld* (typ het bedrag, komma
   toegestaan) en *betaal het bedrag* (kies of sleep geld uit de beschikbare
   voorraad naar het betaalvak; elk geldig bedrag telt). Bedragen intern in centen.
+- **Meer of minder? (groep 4)** — `js/exercises/meerminder/`. Zeven soorten vragen, in het
+  instelscherm aan of uit te zetten: *meer/minder* (aantallen), *groter/kleiner*,
+  *hoger/lager*, *langer/korter* (touw, lint, sjaal, ... met een balkje), *zwaarder/lichter*
+  (pakket, tas, appel, ... in kilo of gram), *het omgekeerde* ("A is korter dan B, dan is B
+  ... dan A": kies het woord) en *welk getal past?* ("Het touw is 40 cm, het lint is langer:
+  55 cm of 30 cm?"). Kinderen met eerder opgeslagen instellingen krijgen de nieuwe soorten
+  automatisch erbij. Test: `node js/exercises/meerminder/test/test.mjs`.
 - **Hulp-knop** — in elk oefenscherm staat een "❓ Hulp"-knop (linksonder; op tablets in de bovenbalk) met uitleg
   in stappen, visuele voorbeelden en tips per oefening. Inhoud staat in
   `js/utils/hulpInhoud.js` (een nieuwe oefening krijgt hulp door daar een
